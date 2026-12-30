@@ -87,7 +87,9 @@
       padding: 0.5rem 1rem;
       width: fit-content;
       background-color: var(--color-one);
-      transition: background-color 0.35s ease, color 0.35s ease;
+      transition:
+        background-color 0.35s ease,
+        color 0.35s ease;
       cursor: pointer;
 
       &:hover {

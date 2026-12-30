@@ -26,8 +26,7 @@ function ArticlePage() {
         </Link>
       </header>
 
-      {(article.published_at ||
-        (article.tags && article.tags.length > 0)) && (
+      {(article.published_at || (article.tags && article.tags.length > 0)) && (
         <div className="article-detail-meta">
           {article.published_at && (
             <p className="article-detail-date">

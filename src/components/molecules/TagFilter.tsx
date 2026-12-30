@@ -36,7 +36,7 @@ function TagFilter({ tags, selectedTagId, onTagChange }: TagFilterProps) {
   const showToggle = tags.length > VISIBLE_TAG_COUNT;
 
   return (
-    <div className="tag-filter" role="group" aria-label="Filtrer par tag">
+    <fieldset className="tag-filter" aria-label="Filtrer par tag">
       <button
         type="button"
         className={`tag-filter-chip${selectedTagId === "" ? " tag-filter-chip--active" : ""}`}
@@ -73,7 +73,7 @@ function TagFilter({ tags, selectedTagId, onTagChange }: TagFilterProps) {
           {expanded ? "−" : `+${hiddenCount}`}
         </button>
       )}
-    </div>
+    </fieldset>
   );
 }
 

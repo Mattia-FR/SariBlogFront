@@ -1,16 +1,17 @@
+import { useId } from "react";
 import { Link } from "react-router-dom";
 import type { Image } from "../../types/image";
 import "./Hero.css";
 
 function Hero({ image }: { image: Image | null }) {
-  const hasCaption = Boolean(image?.title || image?.description);
+  const titleId = useId();
 
   return (
-    <section className="hero-section" aria-labelledby="hero-title">
+    <section className="hero-section" aria-labelledby={titleId}>
       <div className="hero-content">
         <div className="hero-copy">
           <p className="hero-overline">Bienvenue sur mon site</p>
-          <h1 id="hero-title" className="hero-artist-name">
+          <h1 id={titleId} className="hero-artist-name">
             <span>Sari</span>
             <span className="hero-artist-surname">Eliott</span>
           </h1>
@@ -27,27 +28,14 @@ function Hero({ image }: { image: Image | null }) {
       </div>
 
       <div className="hero-visual">
-        {image && (
-          <img
-            className="hero-image"
-            src={image.imageUrl}
-            alt={image.alt_descr || image.title || "Image du jour"}
-            fetchPriority="high"
-            aria-describedby={hasCaption ? "hero-caption" : undefined}
-          />
-        )}
+        {/* TEMP: image hero forcée — retirer pour revenir à image.imageUrl */}
+        <img
+          className="hero-image"
+          src="http://localhost:4242/uploads/images/creatures-hybrides.jpg"
+          alt={image?.alt_descr || image?.title || "Forêt enchantée"}
+          fetchPriority="high"
+        />
       </div>
-
-      {image && hasCaption && (
-        <p className="hero-caption" id="hero-caption">
-          {image.title && (
-            <span className="hero-caption-title">{image.title}</span>
-          )}
-          {image.description && (
-            <span className="hero-caption-detail">{image.description}</span>
-          )}
-        </p>
-      )}
     </section>
   );
 }

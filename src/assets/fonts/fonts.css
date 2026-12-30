@@ -1,3 +1,12 @@
+/* manrope-200 - latin */
+@font-face {
+  font-display: swap;
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 200;
+  src: url("./manrope-v23-latin-200.woff2") format("woff2");
+}
+
 /* manrope-300 - latin */
 @font-face {
   font-display: swap;

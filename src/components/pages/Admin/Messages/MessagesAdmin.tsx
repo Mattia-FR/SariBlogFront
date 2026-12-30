@@ -64,28 +64,31 @@ function MessagesAdmin() {
     }
   }, [statusParam, searchParams, setSearchParams]);
 
-  const fetchMessages = useCallback(async (signal?: AbortSignal) => {
-    setLoading(true);
-    setError(null);
-    try {
-      const q = new URLSearchParams({ page: String(page) });
-      if (statusFilter != null) {
-        q.set("status", statusFilter);
+  const fetchMessages = useCallback(
+    async (signal?: AbortSignal) => {
+      setLoading(true);
+      setError(null);
+      try {
+        const q = new URLSearchParams({ page: String(page) });
+        if (statusFilter != null) {
+          q.set("status", statusFilter);
+        }
+        const data = await api.get<MessagesListResponse>(
+          `/admin/messages?${q.toString()}`,
+          signal ? { signal } : undefined,
+        );
+        setMessages(data.messages);
+        setTotalPages(Math.ceil(data.total / data.limit));
+        setCounts(data.counts);
+      } catch (err) {
+        if (isAbortError(err)) return;
+        setError(notifyError(err, "Erreur lors du chargement"));
+      } finally {
+        if (!signal?.aborted) setLoading(false);
       }
-      const data = await api.get<MessagesListResponse>(
-        `/admin/messages?${q.toString()}`,
-        signal ? { signal } : undefined,
-      );
-      setMessages(data.messages);
-      setTotalPages(Math.ceil(data.total / data.limit));
-      setCounts(data.counts);
-    } catch (err) {
-      if (isAbortError(err)) return;
-      setError(notifyError(err, "Erreur lors du chargement"));
-    } finally {
-      if (!signal?.aborted) setLoading(false);
-    }
-  }, [page, statusFilter]);
+    },
+    [page, statusFilter],
+  );
 
   useEffect(() => {
     const ac = new AbortController();

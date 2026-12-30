@@ -234,7 +234,11 @@
 
   .message-card--unread {
     border-color: var(--color-three);
-    background-color: color-mix(in srgb, var(--color-three) 10%, var(--color-one));
+    background-color: color-mix(
+      in srgb,
+      var(--color-three) 10%,
+      var(--color-one)
+    );
     box-shadow: inset 3px 0 0 var(--color-three);
 
     .message-card-meta-status {

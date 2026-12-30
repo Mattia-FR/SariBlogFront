@@ -2,6 +2,8 @@
   --hero-pad: clamp(1.5rem, 3vw, 2.8rem);
   --hero-gutter: clamp(2.5rem, 5vw, 5.5rem);
 
+  background-color: var(--color-five);
+  /* border-bottom: 1px solid var(--color-five); */
   padding: 0;
   width: 100vw;
   margin-left: calc(50% - 50vw);
@@ -12,15 +14,11 @@
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
     "content"
-    "image"
-    "caption";
+    "image";
 
   @media (min-width: 860px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: 1fr auto;
-    grid-template-areas:
-      "content image"
-      "caption image";
+    grid-template-areas: "content image";
     min-height: calc(100dvh - var(--header-height));
   }
 
@@ -40,6 +38,7 @@
       gap: 1.1rem;
       padding: var(--hero-pad);
       padding-right: calc(var(--hero-pad) + var(--hero-gutter));
+      padding-bottom: clamp(10rem, 12vw, 15rem);
       text-align: right;
     }
   }
@@ -67,20 +66,20 @@
 
   .hero-artist-name {
     font-family: var(--font-one);
-    font-weight: 300;
+    font-weight: 200;
     font-size: clamp(5.2rem, min(13vw, 18vh), 9rem);
     line-height: 0.86;
     letter-spacing: -0.02em;
-    color: var(--color-two);
+    color: var(--color-one);
     display: flex;
     flex-direction: column;
     max-width: 7ch;
   }
 
   .hero-artist-name .hero-artist-surname {
-    color: var(--color-five);
+    color: var(--color-two);
     font-style: italic;
-    font-family: var(--font-one);
+    font-family: var(--font-two);
     font-weight: 500;
   }
 
@@ -119,12 +118,12 @@
     grid-area: image;
     position: relative;
     aspect-ratio: 4 / 3;
-    border-block: 1px solid var(--color-five);
+    /* border-block: 1px solid var(--color-five); */
     background-color: var(--color-five);
 
     @media (min-width: 860px) {
       aspect-ratio: auto;
-      border-left: 1px solid var(--color-five);
+      /* border-left: 1px solid var(--color-five); */
       min-height: 0;
     }
 
@@ -139,52 +138,16 @@
     }
   }
 
-  .hero-caption {
-    grid-area: caption;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: center;
-    gap: 0.35rem 0.5rem;
-    padding: 0.85rem var(--hero-pad);
-    font-family: var(--font-two);
-    font-size: clamp(0.72rem, 0.4vw + 0.65rem, 0.86rem);
-    line-height: 1.45;
-    text-align: center;
-    color: rgb(from var(--color-two) r g b / 0.7);
-
-    @media (min-width: 860px) {
-      justify-self: end;
-      max-width: calc(40ch + 2 * var(--hero-pad) + var(--hero-gutter));
-      padding-right: calc(var(--hero-pad) + var(--hero-gutter));
-      padding-bottom: var(--hero-pad);
-      text-align: right;
-      justify-content: flex-end;
-    }
-
-    .hero-caption-title {
-      font-family: var(--font-one);
-      letter-spacing: 0.06em;
-      color: inherit;
-    }
-
-    .hero-caption-title + .hero-caption-detail::before {
-      content: "— ";
-    }
-
-    .hero-caption-detail {
-      color: inherit;
-    }
-  }
-
   .hero-link {
-    background-color: var(--color-five);
-    color: var(--color-one);
+    background-color: var(--color-one);
+    color: var(--color-two);
     font-family: var(--font-one);
-    border: 1px solid var(--color-five);
+    border: 1px solid var(--color-one);
     border-radius: 0;
     padding: 0.75rem 1.3rem;
-    transition: box-shadow 0.35s ease, color 0.35s ease;
+    transition:
+      box-shadow 0.35s ease,
+      color 0.35s ease;
     width: fit-content;
     letter-spacing: 0.15em;
     font-size: var(--fs-sm);
@@ -196,8 +159,8 @@
 
   .hero-link-secondary {
     background-color: transparent;
-    color: var(--color-five);
-    border-color: rgb(from var(--color-five) r g b / 0.35);
+    color: var(--color-one);
+    border-color: var(--color-one);
   }
 
   .hero-link-secondary:hover {

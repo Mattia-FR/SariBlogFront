@@ -158,7 +158,11 @@
       width: 100%;
       box-sizing: border-box;
       color: var(--color-two);
-      background-color: color-mix(in srgb, var(--color-two) 4%, var(--color-one));
+      background-color: color-mix(
+        in srgb,
+        var(--color-two) 4%,
+        var(--color-one)
+      );
       font-size: var(--fs-sm);
     }
 
