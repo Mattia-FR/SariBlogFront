@@ -1,9 +1,9 @@
-import type { ChangeEvent } from "react";
 import { useCallback, useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import type { Article } from "../../../../types/article";
 import type { Tag } from "../../../../types/tags";
 import { api } from "../../../../utils/apiClient";
+import { isAbortError } from "../../../../utils/apiError";
 import { notifyError } from "../../../../utils/notifyError";
 import ArticleCard from "../../../molecules/ArticleCard";
 import NavigationPagination from "../../../molecules/NavigationPagination";
@@ -43,7 +43,7 @@ function ArticlesAdmin() {
     }
   }, [tagIdParam, tagId, searchParams, setSearchParams]);
 
-  const fetchData = useCallback(async () => {
+  const fetchData = useCallback(async (signal?: AbortSignal) => {
     setLoading(true);
     setError(null);
     try {
@@ -51,44 +51,68 @@ function ArticlesAdmin() {
       if (tagId != null) {
         q.set("tagId", String(tagId));
       }
+      const init = signal ? { signal } : undefined;
       const [listRes, tagsRes] = await Promise.all([
-        api.get<ArticlesListResponse>(`/admin/articles?${q.toString()}`),
-        api.get<Tag[]>("/admin/tags/used-on-articles"),
+        api.get<ArticlesListResponse>(
+          `/admin/articles?${q.toString()}`,
+          init,
+        ),
+        api.get<Tag[]>("/admin/tags/used-on-articles", init),
       ]);
       setArticles(listRes.articles);
       setTotalPages(Math.ceil(listRes.total / listRes.limit));
       setTags(tagsRes);
     } catch (err) {
+      if (isAbortError(err)) return;
       setError(notifyError(err, "Erreur lors du chargement"));
     } finally {
-      setLoading(false);
+      if (!signal?.aborted) setLoading(false);
     }
   }, [page, tagId]);
 
   useEffect(() => {
-    fetchData();
+    const ac = new AbortController();
+    void fetchData(ac.signal);
+    return () => ac.abort();
   }, [fetchData]);
 
   const selectedTagId: number | "" = tagId === null ? "" : tagId;
 
-  function handleTagChange(e: ChangeEvent<HTMLSelectElement>) {
+  function handleTagChange(nextTagId: number | "") {
     const next = new URLSearchParams(searchParams);
-    const v = e.target.value;
-    if (v === "") {
+    if (nextTagId === "") {
       next.delete("tagId");
     } else {
-      next.set("tagId", v);
+      next.set("tagId", String(nextTagId));
     }
     next.set("page", "1");
     setSearchParams(next);
   }
 
-  if (loading) return <p>Chargement des articles…</p>;
-  if (error) return <p>{error}</p>;
+  if (loading) {
+    return (
+      <section className="articles-admin">
+        <p className="articles-admin-status">Chargement des articles…</p>
+      </section>
+    );
+  }
+
+  if (error) {
+    return (
+      <section className="articles-admin">
+        <p className="articles-admin-status">{error}</p>
+      </section>
+    );
+  }
 
   return (
     <section className="articles-admin">
-      <h2 className="articles-admin-title">Tous les articles</h2>
+      <header className="articles-admin-header">
+        <div className="articles-admin-heading">
+          <p className="articles-admin-kicker">Administration</p>
+          <h2 className="articles-admin-title">Tous les articles</h2>
+        </div>
+      </header>
       <TagFilter
         tags={tags}
         selectedTagId={selectedTagId}
@@ -99,7 +123,7 @@ function ArticlesAdmin() {
       </Link>
       <section className="articles-admin-grid">
         {articles.length === 0 ? (
-          <p>Aucun article.</p>
+          <p className="articles-admin-empty">Aucun article.</p>
         ) : (
           articles.map((article) => (
             <ArticleCard

@@ -1,9 +1,9 @@
-import type { ChangeEvent } from "react";
 import { useCallback, useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import type { Image } from "../../../../types/image";
 import type { Tag } from "../../../../types/tags";
 import { api } from "../../../../utils/apiClient";
+import { isAbortError } from "../../../../utils/apiError";
 import { notifyError } from "../../../../utils/notifyError";
 import ImageCard from "../../../molecules/ImageCard";
 import NavigationPagination from "../../../molecules/NavigationPagination";
@@ -35,7 +35,7 @@ function ImagesAdmin() {
     }
   }, [tagIdParam, tagId, searchParams, setSearchParams]);
 
-  const fetchData = useCallback(async () => {
+  const fetchData = useCallback(async (signal?: AbortSignal) => {
     setLoading(true);
     setError(null);
     try {
@@ -43,56 +43,79 @@ function ImagesAdmin() {
       if (tagId != null) {
         q.set("tagId", String(tagId));
       }
+      const init = signal ? { signal } : undefined;
       const [imgRes, tagsRes] = await Promise.all([
         api.get<{ images: Image[]; total: number; limit: number }>(
           `/admin/images?${q.toString()}`,
+          init,
         ),
-        api.get<Tag[]>("/admin/tags/used-on-images"),
+        api.get<Tag[]>("/admin/tags/used-on-images", init),
       ]);
       setImages(imgRes.images);
       setTotalPages(Math.ceil(imgRes.total / imgRes.limit));
       setTags(tagsRes);
     } catch (err) {
+      if (isAbortError(err)) return;
       setError(notifyError(err, "Erreur lors du chargement"));
     } finally {
-      setLoading(false);
+      if (!signal?.aborted) setLoading(false);
     }
   }, [page, tagId]);
 
   useEffect(() => {
-    fetchData();
+    const ac = new AbortController();
+    void fetchData(ac.signal);
+    return () => ac.abort();
   }, [fetchData]);
 
   const selectedTagId: number | "" = tagId === null ? "" : tagId;
 
-  function handleTagChange(e: ChangeEvent<HTMLSelectElement>) {
+  function handleTagChange(nextTagId: number | "") {
     const next = new URLSearchParams(searchParams);
-    const v = e.target.value;
-    if (v === "") {
+    if (nextTagId === "") {
       next.delete("tagId");
     } else {
-      next.set("tagId", v);
+      next.set("tagId", String(nextTagId));
     }
     next.set("page", "1");
     setSearchParams(next);
   }
 
-  if (loading) return <p>Chargement…</p>;
-  if (error) return <p>{error}</p>;
+  if (loading) {
+    return (
+      <section className="gallery-admin">
+        <p className="gallery-admin-status">Chargement…</p>
+      </section>
+    );
+  }
+  if (error) {
+    return (
+      <section className="gallery-admin">
+        <p className="gallery-admin-status gallery-admin-status--error">
+          {error}
+        </p>
+      </section>
+    );
+  }
 
   return (
     <section className="gallery-admin">
-      <h2>Gestion des images</h2>
-      <Link to="/admin/images/new" className="gallery-admin-new">
-        Ajouter une image
-      </Link>
+      <header className="gallery-admin-header">
+        <div className="gallery-admin-heading">
+          <p className="gallery-admin-kicker">Galerie</p>
+          <h2 className="gallery-admin-title">Gestion des images</h2>
+        </div>
+        <Link to="/admin/images/new" className="gallery-admin-new">
+          Ajouter une image
+        </Link>
+      </header>
       <TagFilter
         tags={tags}
         selectedTagId={selectedTagId}
         onTagChange={handleTagChange}
       />
       {images.length === 0 ? (
-        <p>Aucune image</p>
+        <p className="gallery-admin-empty">Aucune image</p>
       ) : (
         <section className="gallery-admin-grid">
           {images.map((image) => (

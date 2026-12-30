@@ -10,6 +10,7 @@ import { toast } from "react-toastify";
 import type { Category } from "../../../../types/categories";
 import type { Tag } from "../../../../types/tags";
 import { api } from "../../../../utils/apiClient";
+import { isAbortError } from "../../../../utils/apiError";
 import {
   getImageFileError,
   IMAGE_ACCEPT,
@@ -17,7 +18,7 @@ import {
 import { notifyError } from "../../../../utils/notifyError";
 import CategoryRadios from "../../../molecules/CategoryRadios";
 import TagCheckboxes from "../../../molecules/TagCheckboxes";
-import "./ImageCreate.css";
+import "./ImageAdminForm.css";
 
 function ImageCreate() {
   const navigate = useNavigate();
@@ -33,9 +34,10 @@ function ImageCreate() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
+    const ac = new AbortController();
     Promise.all([
-      api.get<Tag[]>("/admin/tags"),
-      api.get<Category[]>("/admin/categories"),
+      api.get<Tag[]>("/admin/tags", { signal: ac.signal }),
+      api.get<Category[]>("/admin/categories", { signal: ac.signal }),
     ])
       .then(([tagsData, categoriesData]) => {
         setTags(tagsData);
@@ -46,9 +48,11 @@ function ImageCreate() {
           ),
         );
       })
-      .catch((err) =>
-        notifyError(err, "Impossible de charger les tags et catégories"),
-      );
+      .catch((err) => {
+        if (isAbortError(err)) return;
+        notifyError(err, "Impossible de charger les tags et catégories");
+      });
+    return () => ac.abort();
   }, []);
 
   useEffect(() => {
@@ -120,11 +124,14 @@ function ImageCreate() {
   }
 
   return (
-    <section className="image-admin-create">
-      <h2 className="image-admin-create-title">Nouvelle image</h2>
-      <form onSubmit={handleSubmit} className="image-admin-create-form">
-        <div className="image-admin-create-field">
-          <label htmlFor={`${id}-image`}>Fichier :</label>
+    <section className="image-admin">
+      <header className="image-admin-header">
+        <p className="image-admin-kicker">Galerie</p>
+        <h2 className="image-admin-title">Nouvelle image</h2>
+      </header>
+      <form onSubmit={handleSubmit} className="image-admin-form">
+        <div className="image-admin-field">
+          <label htmlFor={`${id}-image`}>Fichier</label>
           <input
             id={`${id}-image`}
             type="file"
@@ -137,12 +144,12 @@ function ImageCreate() {
             <img
               src={previewUrl}
               alt="Aperçu de l'image sélectionnée"
-              className="image-admin-create-preview"
+              className="image-admin-preview"
             />
           ) : null}
         </div>
-        <div className="image-admin-create-field">
-          <label htmlFor={`${id}-title`}>Titre :</label>
+        <div className="image-admin-field">
+          <label htmlFor={`${id}-title`}>Titre</label>
           <input
             id={`${id}-title`}
             type="text"
@@ -150,8 +157,8 @@ function ImageCreate() {
             placeholder="Titre de l'image"
           />
         </div>
-        <div className="image-admin-create-field">
-          <label htmlFor={`${id}-description`}>Description :</label>
+        <div className="image-admin-field">
+          <label htmlFor={`${id}-description`}>Description</label>
           <textarea
             id={`${id}-description`}
             name="description"
@@ -159,8 +166,8 @@ function ImageCreate() {
             rows={4}
           />
         </div>
-        <div className="image-admin-create-field">
-          <label htmlFor={`${id}-alt_descr`}>Texte alternatif (alt) :</label>
+        <div className="image-admin-field">
+          <label htmlFor={`${id}-alt_descr`}>Texte alternatif (alt)</label>
           <input
             id={`${id}-alt_descr`}
             type="text"
@@ -171,7 +178,7 @@ function ImageCreate() {
         <div>
           <label
             htmlFor={`${id}-is_in_gallery`}
-            className="image-admin-create-gallery"
+            className="image-admin-gallery"
           >
             <input
               id={`${id}-is_in_gallery`}
@@ -189,25 +196,21 @@ function ImageCreate() {
           </label>
         </div>
         {isInGallery ? (
-          <div>
-            <CategoryRadios
-              categories={categories}
-              selectedId={selectedCategoryId}
-              onChange={setSelectedCategoryId}
-              name={`${id}-image-category`}
-              idPrefix={`${id}-image-category`}
-            />
-          </div>
-        ) : null}
-        <div>
-          <TagCheckboxes
-            tags={tags}
-            selectedIds={selectedTagIds}
-            onChange={setSelectedTagIds}
-            idPrefix={`${id}-image-tag`}
+          <CategoryRadios
+            categories={categories}
+            selectedId={selectedCategoryId}
+            onChange={setSelectedCategoryId}
+            name={`${id}-image-category`}
+            idPrefix={`${id}-image-category`}
           />
-        </div>
-        <div className="image-admin-create-buttons">
+        ) : null}
+        <TagCheckboxes
+          tags={tags}
+          selectedIds={selectedTagIds}
+          onChange={setSelectedTagIds}
+          idPrefix={`${id}-image-tag`}
+        />
+        <div className="image-admin-buttons">
           <button type="submit" disabled={isSubmitting}>
             {isSubmitting ? "Envoi en cours…" : "Créer l'image"}
           </button>

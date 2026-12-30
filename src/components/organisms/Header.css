@@ -1,15 +1,16 @@
-header {
+.site-header {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
   padding: 2rem 0;
   position: relative;
-  box-shadow: 0 1.5rem 1.5rem rgba(0, 0, 0, 0.03);
+  z-index: 10;
+  /* box-shadow: 0 1.5rem 1.5rem rgba(0, 0, 0, 0.03); */
 
   .header-logo {
     height: 5rem;
-    margin-left: 2cqi;
+    margin-left: clamp(0.5rem, 2vw, 2rem);
   }
 
   .nav-links {
@@ -28,7 +29,7 @@ header {
       color: var(--color-five);
       letter-spacing: 0.2rem;
       font-weight: 700;
-      font-size: 1.1rem;
+      font-size: var(--fs-sm);
       position: relative;
 
       &::after {
@@ -39,9 +40,12 @@ header {
         width: 0;
         height: 2px;
         background-color: currentColor;
-        transition:
-          width 0.35s ease,
-          left 0.35s ease;
+
+        @media (prefers-reduced-motion: no-preference) {
+          transition:
+            width 0.35s ease,
+            left 0.35s ease;
+        }
       }
 
       &:hover::after {
@@ -61,12 +65,11 @@ header {
     color: var(--color-five);
     letter-spacing: 0.2rem;
     font-weight: 700;
-    font-size: 0.9rem;
+    font-size: var(--fs-xs);
 
     p {
       margin: 0;
       border: 1px solid var(--color-five);
-      border-radius: 15px;
       padding: 0.5rem 1rem;
     }
 
@@ -100,10 +103,14 @@ header {
   width: 1.8rem;
   height: 2px;
   background-color: var(--color-five);
-  transition:
-    transform 0.3s ease,
-    opacity 0.3s ease;
+  transition: opacity 0.3s ease;
   position: relative;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      transform 0.3s ease,
+      opacity 0.3s ease;
+  }
 
   &::before,
   &::after {
@@ -114,9 +121,13 @@ header {
     background-color: var(--color-five);
     position: absolute;
     left: 0;
-    transition:
-      transform 0.3s ease,
-      opacity 0.3s ease;
+    transition: opacity 0.3s ease;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        transform 0.3s ease,
+        opacity 0.3s ease;
+    }
   }
 
   &::before {
@@ -184,6 +195,6 @@ header {
     color: var(--color-five);
     font-weight: 700;
     letter-spacing: 0.2rem;
-    font-size: 1.1rem;
+    font-size: var(--fs-sm);
   }
 }

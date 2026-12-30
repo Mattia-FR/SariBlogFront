@@ -6,7 +6,6 @@
 
   .login-page-card {
     background: var(--color-one);
-    border-radius: 15px;
     border: 1px solid var(--color-five);
     padding: 2rem;
     width: min(480px, 100%);
@@ -24,7 +23,7 @@
 
   .login-page-subtitle {
     font-family: var(--font-two);
-    font-size: 0.9rem;
+    font-size: var(--fs-xs);
     color: var(--color-three);
     margin: 0;
   }
@@ -36,22 +35,59 @@
 
     input {
       font-family: var(--font-two);
-      border-radius: 15px;
       border: 1px solid var(--color-five);
       padding: 0.5rem 1rem;
       color: var(--color-two);
       width: 100%;
+      box-sizing: border-box;
     }
 
-    button {
+    .login-password-input {
+      position: relative;
+      display: block;
+
+      input {
+        padding-right: 2.5rem;
+      }
+    }
+
+    .login-password-toggle {
+      position: absolute;
+      top: 50%;
+      right: 0.5rem;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.25rem;
+      width: auto;
+      border: none;
+      background: transparent;
+      color: var(--color-three);
+      cursor: pointer;
+      transition: color 0.35s ease;
+
+      &:hover,
+      &:focus-visible {
+        background-color: transparent;
+        color: var(--color-five);
+        outline: none;
+      }
+
+      &:disabled {
+        cursor: not-allowed;
+        opacity: 0.6;
+      }
+    }
+
+    button[type="submit"] {
       color: var(--color-five);
       font-family: var(--font-one);
       border: 1px solid var(--color-five);
-      border-radius: 15px;
       padding: 0.5rem 1rem;
       width: fit-content;
       background-color: var(--color-one);
-      transition: all 0.35s ease;
+      transition: background-color 0.35s ease, color 0.35s ease;
       cursor: pointer;
 
       &:hover {
@@ -62,7 +98,7 @@
 
     p {
       font-family: var(--font-two);
-      font-size: 0.85rem;
+      font-size: var(--fs-xs);
       color: red;
       margin: 0;
     }
