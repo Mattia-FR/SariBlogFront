@@ -135,7 +135,9 @@
       transition: box-shadow 0.35s ease;
 
       @media (prefers-reduced-motion: no-preference) {
-        transition: transform 0.35s ease, box-shadow 0.35s ease;
+        transition:
+          transform 0.35s ease,
+          box-shadow 0.35s ease;
       }
 
       .images-card {
@@ -166,7 +168,9 @@
         padding: 1rem;
         opacity: 0;
         background: rgba(0, 0, 0, 0);
-        transition: opacity 0.3s ease, background-color 0.3s ease;
+        transition:
+          opacity 0.3s ease,
+          background-color 0.3s ease;
         pointer-events: none;
       }
 
@@ -213,7 +217,10 @@
     border: 1px solid var(--color-five);
     padding: 1rem 2rem;
     width: fit-content;
-    transition: background-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease;
+    transition:
+      background-color 0.35s ease,
+      color 0.35s ease,
+      box-shadow 0.35s ease;
   }
 
   .gallery-preview-link:hover {

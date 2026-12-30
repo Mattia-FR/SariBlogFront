@@ -204,8 +204,8 @@ function ContactPage() {
           </header>
           <p className="contact-page-intro">
             Une idée d&apos;illustration, une collaboration, ou simplement
-            l&apos;envie d&apos;échanger — écrivez-moi, je serais ravie d&apos;en
-            discuter.
+            l&apos;envie d&apos;échanger — écrivez-moi, je serais ravie
+            d&apos;en discuter.
           </p>
           <p className="contact-page-status">
             <span className="contact-page-status-dot" aria-hidden="true" />
@@ -220,7 +220,9 @@ function ContactPage() {
         <form onSubmit={handleSubmit} className="contact-form" noValidate>
           <div className="contact-form-heading">
             <h2 className="contact-form-title">Envoyez-moi un message</h2>
-            <p className="contact-form-hint">Tous les champs sont obligatoires</p>
+            <p className="contact-form-hint">
+              Tous les champs sont obligatoires
+            </p>
           </div>
 
           <div className="form-row">

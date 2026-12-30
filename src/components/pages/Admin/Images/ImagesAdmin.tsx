@@ -35,32 +35,35 @@ function ImagesAdmin() {
     }
   }, [tagIdParam, tagId, searchParams, setSearchParams]);
 
-  const fetchData = useCallback(async (signal?: AbortSignal) => {
-    setLoading(true);
-    setError(null);
-    try {
-      const q = new URLSearchParams({ page: String(page) });
-      if (tagId != null) {
-        q.set("tagId", String(tagId));
+  const fetchData = useCallback(
+    async (signal?: AbortSignal) => {
+      setLoading(true);
+      setError(null);
+      try {
+        const q = new URLSearchParams({ page: String(page) });
+        if (tagId != null) {
+          q.set("tagId", String(tagId));
+        }
+        const init = signal ? { signal } : undefined;
+        const [imgRes, tagsRes] = await Promise.all([
+          api.get<{ images: Image[]; total: number; limit: number }>(
+            `/admin/images?${q.toString()}`,
+            init,
+          ),
+          api.get<Tag[]>("/admin/tags/used-on-images", init),
+        ]);
+        setImages(imgRes.images);
+        setTotalPages(Math.ceil(imgRes.total / imgRes.limit));
+        setTags(tagsRes);
+      } catch (err) {
+        if (isAbortError(err)) return;
+        setError(notifyError(err, "Erreur lors du chargement"));
+      } finally {
+        if (!signal?.aborted) setLoading(false);
       }
-      const init = signal ? { signal } : undefined;
-      const [imgRes, tagsRes] = await Promise.all([
-        api.get<{ images: Image[]; total: number; limit: number }>(
-          `/admin/images?${q.toString()}`,
-          init,
-        ),
-        api.get<Tag[]>("/admin/tags/used-on-images", init),
-      ]);
-      setImages(imgRes.images);
-      setTotalPages(Math.ceil(imgRes.total / imgRes.limit));
-      setTags(tagsRes);
-    } catch (err) {
-      if (isAbortError(err)) return;
-      setError(notifyError(err, "Erreur lors du chargement"));
-    } finally {
-      if (!signal?.aborted) setLoading(false);
-    }
-  }, [page, tagId]);
+    },
+    [page, tagId],
+  );
 
   useEffect(() => {
     const ac = new AbortController();

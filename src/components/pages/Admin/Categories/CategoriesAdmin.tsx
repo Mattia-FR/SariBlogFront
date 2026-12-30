@@ -151,7 +151,9 @@ function CategoriesAdmin() {
             />
           </div>
           <div className="categories-admin-field">
-            <label htmlFor={`${id}-display_order`}>Ordre d&apos;affichage</label>
+            <label htmlFor={`${id}-display_order`}>
+              Ordre d&apos;affichage
+            </label>
             <input
               id={`${id}-display_order`}
               type="number"

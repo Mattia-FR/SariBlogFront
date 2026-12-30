@@ -29,10 +29,7 @@ function GalleryPreview({ images }: GalleryPreviewProps) {
               : "gallery-preview-item--small";
 
           return (
-            <div
-              key={image.id}
-              className={`gallery-preview-item ${sizeClass}`}
-            >
+            <div key={image.id} className={`gallery-preview-item ${sizeClass}`}>
               <ImageCard
                 image={image}
                 linkTo={

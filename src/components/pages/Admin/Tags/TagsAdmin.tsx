@@ -148,7 +148,10 @@ function TagsAdmin() {
                     />
                   </div>
                   <div className="tags-list-buttons">
-                    <button type="submit" className="tags-btn tags-btn--primary">
+                    <button
+                      type="submit"
+                      className="tags-btn tags-btn--primary"
+                    >
                       Enregistrer
                     </button>
                     <button

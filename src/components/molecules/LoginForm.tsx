@@ -1,6 +1,6 @@
+import { Eye, EyeOff } from "lucide-react";
 import type { FormEvent } from "react";
 import { useId, useState } from "react";
-import { Eye, EyeOff } from "lucide-react";
 import { toast } from "react-toastify";
 import { useAuth } from "../../hooks/useAuth";
 import { loginSchema } from "../../schemas/authSchemas";
@@ -110,7 +110,9 @@ function LoginForm({ onSuccess }: LoginFormProps) {
           className="login-password-toggle"
           onClick={() => setShowPassword((visible) => !visible)}
           aria-label={
-            showPassword ? "Masquer le mot de passe" : "Afficher le mot de passe"
+            showPassword
+              ? "Masquer le mot de passe"
+              : "Afficher le mot de passe"
           }
           disabled={isLoading}
         >

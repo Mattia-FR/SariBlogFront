@@ -19,6 +19,11 @@
     justify-content: space-between;
     gap: 3rem;
     width: clamp(320px, 95vw, 1000px);
+
+    @media (max-width: 640px) {
+      flex-direction: column;
+      align-items: flex-start;
+    }
   }
 
   .contact-cta-left {
@@ -45,6 +50,10 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+
+    @media (max-width: 640px) {
+      align-self: flex-start;
+    }
   }
 
   .contact-cta-button {
@@ -55,23 +64,15 @@
     width: fit-content;
     background-color: var(--color-three);
     box-shadow: none;
-    transition: background-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease;
+    transition:
+      background-color 0.35s ease,
+      color 0.35s ease,
+      box-shadow 0.35s ease;
   }
 
   .contact-cta-button:hover {
     background-color: var(--color-one);
     color: var(--color-five);
     box-shadow: var(--box-shadow);
-  }
-
-  @media (max-width: 640px) {
-    .contact-cta-inner {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
-    .contact-cta-right {
-      align-self: flex-start;
-    }
   }
 }
