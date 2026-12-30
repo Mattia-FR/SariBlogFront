@@ -28,10 +28,9 @@ function Hero({ image }: { image: Image | null }) {
       </div>
 
       <div className="hero-visual">
-        {/* TEMP: image hero forcée — retirer pour revenir à image.imageUrl */}
         <img
           className="hero-image"
-          src="http://localhost:4242/uploads/images/creatures-hybrides.jpg"
+          src={image?.imageUrl}
           alt={image?.alt_descr || image?.title || "Forêt enchantée"}
           fetchPriority="high"
         />
